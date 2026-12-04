@@ -12,10 +12,8 @@
     content="Targema Charles is the Founder & CEO of VESETA Technologies Ltd, a Technical Product Leader, Solutions Architect, and Full-Stack Engineer building scalable SaaS, e-invoicing, compliance, ERP, and enterprise workflow solutions." />
   <meta name="keywords"
     content="Targema Charles, Founder and CEO, VESETA Technologies Ltd, Technical Product Leader, Solutions Architect, Full Stack Engineer, Digital Transformation Consultant, React Developer, Node.js Developer, SaaS Architect, Enterprise Software, E-Invoicing, ERP Solutions, Nigeria" />
-
-
-
-
+  <meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1411" media="(prefers-color-scheme: dark)" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Targema Charles | Founder & CEO | Solutions Architect" />
@@ -29,162 +27,373 @@
   <meta name="twitter:description"
     content="Founder, Technology Leader, Solutions Architect, and Full-Stack Engineer helping businesses scale through technology." />
 
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) { }
+    })();
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <style>
+    /* =========================
+       TOKENS — light (default)
+    ========================= */
     :root {
-      --bg: #f8fafc;
-      --primary: #0f172a;
-      --accent: #00a651;
-      --accent-dark: #087f44;
-      --accent-soft: #e8fff2;
-      --orange: #f49e17;
-      --purple: #5a2d82;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
-      --radius: 18px;
+      --bg: #f4f6f3;
+      --surface: #ffffff;
+      --surface-2: #eaeee8;
+      --ink: #0f1d17;
+      --text: #24312b;
+      --muted: #5e6b65;
+      --border: #dbe1da;
+      --green: #00864f;
+      --green-ink: #006b3f;
+      --green-soft: #e0f2e8;
+      --amber: #f49e17;
+      --amber-ink: #9a5a00;
+      --stub: #ffffff;
+      --stub-line: #c9d2ca;
+      --on-green: #ffffff;
+      --shadow: 0 24px 60px -24px rgba(15, 29, 23, .22);
+
+      --font-head: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --wrap: 1140px;
+      color-scheme: light;
     }
 
-    * {
+    /* Dark — follows the system unless the visitor picked light */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0c1411;
+        --surface: #121c18;
+        --surface-2: #18241f;
+        --ink: #eef4f0;
+        --text: #c9d4ce;
+        --muted: #8d9c95;
+        --border: #24332c;
+        --green: #2fc47a;
+        --green-ink: #5ad597;
+        --green-soft: rgba(47, 196, 122, .12);
+        --amber: #f5ad3c;
+        --amber-ink: #f5ad3c;
+        --stub: #16211c;
+        --stub-line: #2e3f37;
+        --on-green: #06140d;
+        --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
+        color-scheme: dark;
+      }
+    }
+
+    /* Dark — explicit choice */
+    :root[data-theme="dark"] {
+      --bg: #0c1411;
+      --surface: #121c18;
+      --surface-2: #18241f;
+      --ink: #eef4f0;
+      --text: #c9d4ce;
+      --muted: #8d9c95;
+      --border: #24332c;
+      --green: #2fc47a;
+      --green-ink: #5ad597;
+      --green-soft: rgba(47, 196, 122, .12);
+      --amber: #f5ad3c;
+      --amber-ink: #f5ad3c;
+      --stub: #16211c;
+      --stub-line: #2e3f37;
+      --on-green: #06140d;
+      --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
+      color-scheme: dark;
+    }
+
+    /* =========================
+       BASE
+    ========================= */
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
-      box-sizing: border-box
+      box-sizing: border-box;
     }
 
     html {
-      scroll-behavior: smooth
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(0, 166, 81, 0.12), transparent 32rem),
-        radial-gradient(circle at top right, rgba(244, 158, 23, 0.13), transparent 28rem),
-        var(--bg);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      transition: background-color .3s ease, color .3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-head);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
     }
 
     a {
-      color: inherit
+      color: inherit;
     }
 
-    .container {
-      width: 90%;
-      max-width: 1120px;
-      margin: auto;
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
-    .section-kicker {
-      color: var(--accent-dark);
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .wrap {
+      width: min(var(--wrap), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* =========================
+       TOP BAR
+    ========================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--green);
+      color: var(--on-green);
+      font-family: var(--font-head);
       font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-name {
+      font-family: var(--font-head);
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-name small {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 500;
       font-size: .78rem;
-      margin-bottom: .45rem;
+      color: var(--muted);
+      letter-spacing: 0;
     }
 
-    header {
-      padding: 2rem 0 0;
-      animation: fadeIn 1s ease;
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: .25rem;
     }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .92rem;
+      padding: .45rem .7rem;
+      border-radius: 8px;
+      transition: color .2s ease, background-color .2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .nav a.active {
+      color: var(--green-ink);
+      background: var(--green-soft);
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 32px;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .88)),
-        linear-gradient(135deg, rgba(0, 166, 81, .13), rgba(244, 158, 23, .13), rgba(90, 45, 130, .12));
-      padding: 4.5rem 2rem;
-      box-shadow: var(--shadow);
-      text-align: center;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: border-color .2s ease, color .2s ease;
     }
 
-    .hero:before,
-    .hero:after {
-      content: "";
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 999px;
-      filter: blur(12px);
-      opacity: .2;
-      pointer-events: none;
+    .icon-btn:hover {
+      border-color: var(--green);
+      color: var(--green-ink);
     }
 
-    .hero:before {
-      background: var(--accent);
-      left: -90px;
-      top: -90px
+    /* show the icon for the theme you'd switch TO */
+    .theme-toggle .fa-sun {
+      display: none;
     }
 
-    .hero:after {
-      background: var(--orange);
-      right: -90px;
-      bottom: -90px
+    :root[data-theme="dark"] .theme-toggle .fa-sun {
+      display: inline;
+    }
+
+    :root[data-theme="dark"] .theme-toggle .fa-moon {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .fa-sun {
+        display: inline;
+      }
+
+      :root:not([data-theme="light"]) .theme-toggle .fa-moon {
+        display: none;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap: 3.5rem;
+      align-items: center;
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-id {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin-bottom: 1.6rem;
     }
 
     .avatar {
-      position: relative;
-      width: 128px;
-      height: 128px;
+      width: 64px;
+      height: 64px;
       object-fit: cover;
-      border-radius: 36px;
-      margin-bottom: 1.25rem;
-      border: 5px solid #fff;
-      box-shadow: 0 14px 35px rgba(15, 23, 42, .16);
-      z-index: 1;
+      border-radius: 18px;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border);
+      background: var(--surface-2);
     }
 
-    h1 {
-      position: relative;
-      z-index: 1;
-      font-size: clamp(2.2rem, 5vw, 4.3rem);
-      line-height: 1.05;
-      font-weight: 900;
-      letter-spacing: -.055em;
-      color: var(--primary);
+    .hero-id p {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
-    .tagline {
-      position: relative;
-      z-index: 1;
-      margin: 1rem auto 0;
-      max-width: 860px;
-      color: #334155;
-      font-size: clamp(1rem, 2vw, 1.25rem);
+    .hero-id strong {
+      display: block;
+      color: var(--ink);
       font-weight: 600;
     }
 
+    .hero h1 {
+      font-size: clamp(3rem, 8.4vw, 6.4rem);
+      line-height: .92;
+      letter-spacing: -0.045em;
+      font-variation-settings: "opsz" 96;
+    }
+
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: 1.5rem;
+      list-style: none;
+    }
+
+    .roles li {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: .35rem .75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
     .hero-summary {
-      position: relative;
-      z-index: 1;
-      max-width: 850px;
-      margin: 1rem auto 0;
-      color: var(--muted);
-      font-size: 1rem;
+      margin-top: 1.4rem;
+      max-width: 58ch;
+      font-size: 1.12rem;
+      color: var(--text);
     }
 
     .cta {
-      position: relative;
-      z-index: 1;
-      margin-top: 1.7rem;
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: .75rem;
+      gap: .7rem;
+      margin-top: 2rem;
     }
 
     .btn {
@@ -192,492 +401,950 @@
       align-items: center;
       gap: .55rem;
       text-decoration: none;
-      padding: .85rem 1.1rem;
-      border-radius: 999px;
-      font-weight: 800;
-      transition: .25s ease;
+      padding: .8rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: .98rem;
       border: 1px solid transparent;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: white
+      background: var(--green);
+      color: var(--on-green);
     }
 
     .btn-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-2px)
+      background: var(--green-ink);
     }
 
-    .btn-secondary {
-      background: white;
-      color: var(--primary);
-      border-color: var(--border)
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent-dark);
-      transform: translateY(-2px)
+    .btn-ghost:hover {
+      border-color: var(--green);
+      color: var(--green-ink);
     }
 
-    .quick-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      margin-top: 1.6rem;
+    /* The memorable bit: an e-invoice stub carrying the highlights */
+    .stub {
       position: relative;
-      z-index: 1;
-    }
-
-    .stat {
-      background: rgba(255, 255, 255, .78);
+      background: var(--stub);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1rem;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--primary);
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: .9rem
-    }
-
-    section {
-      padding: 4.2rem 0
-    }
-
-    section p {
-      line-height: 1.85rem;
-      color: #334155;
-    }
-
-    h2 {
-      margin-bottom: 1.2rem;
-      font-size: clamp(1.6rem, 4vw, 2.15rem);
-      line-height: 1.2;
-      letter-spacing: -.03em;
-      border-left: 5px solid var(--accent);
-      padding-left: .8rem;
-    }
-
-    h3 {
-      font-size: 1.25rem;
-      margin-bottom: .55rem;
-      color: var(--primary)
-    }
-
-    h4 {
-      font-size: 1rem;
-      margin-bottom: .3rem;
-      color: var(--primary)
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.1rem;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 1.25rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      transition: .25s ease;
-      animation: fadeUp .6s ease;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
+      border-radius: 20px;
+      padding: 1.6rem 1.6rem 1.4rem;
       box-shadow: var(--shadow);
-      border-color: rgba(0, 166, 81, .28);
+      transform: rotate(1.2deg);
     }
 
-    .icon {
-      color: var(--accent);
-      margin-right: .5rem
+    .stub::before,
+    .stub::after {
+      content: "";
+      position: absolute;
+      top: 62%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
     }
 
-    .pill-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .65rem;
-      margin-top: 1rem
+    .stub::before {
+      left: -12px;
+      clip-path: inset(0 0 0 50%);
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid rgba(0, 166, 81, .18);
-      border-radius: 999px;
-      padding: .48rem .75rem;
-      font-weight: 700;
-      font-size: .9rem;
+    .stub::after {
+      right: -12px;
+      clip-path: inset(0 50% 0 0);
     }
 
-    .project {
-      margin-bottom: 1rem
-    }
-
-    .featured-card {
-      padding: 1.5rem;
-      border-radius: 24px;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .9)),
-        linear-gradient(120deg, rgba(0, 166, 81, .09), rgba(244, 158, 23, .08));
-    }
-
-    .project-header {
+    .stub-head {
       display: flex;
       justify-content: space-between;
-      gap: 1rem;
       align-items: flex-start;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--stub-line);
     }
 
-    .project-label {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      background: #fff7ed;
-      color: #9a4d00;
-      border: 1px solid #fed7aa;
-      border-radius: 999px;
-      padding: .42rem .72rem;
-      font-weight: 800;
-      font-size: .85rem;
+    .stub-head h2 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stub-head p {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .stub-ref {
+      font-variant-numeric: tabular-nums;
+      font-size: .8rem;
+      color: var(--muted);
+      text-align: right;
       white-space: nowrap;
     }
 
-    ul {
-      padding-left: 1.2rem;
-      margin-top: .65rem;
-      line-height: 1.85rem;
-      color: #334155
+    .stub-lines {
+      list-style: none;
+      padding: .5rem 0;
     }
 
-    .two-col {
+    .stub-lines li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stub-lines li:last-child {
+      border-bottom: 0;
+    }
+
+    .stub-lines span {
+      color: var(--text);
+      font-size: .95rem;
+    }
+
+    .stub-lines strong {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .stub-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--stub-line);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .7rem;
+      border: 2px solid var(--green);
+      color: var(--green-ink);
+      border-radius: 8px;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: .9rem;
+      transform: rotate(-6deg);
+      animation: stamp .55s cubic-bezier(.2, 1.6, .4, 1) .7s both;
+    }
+
+    @keyframes stamp {
+      from {
+        opacity: 0;
+        transform: rotate(-6deg) scale(1.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: rotate(-6deg) scale(1);
+      }
+    }
+
+    /* =========================
+       SECTIONS
+    ========================= */
+    section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 1.1rem;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      margin-bottom: 2.6rem;
+      align-items: baseline;
+    }
+
+    .sec-label {
+      font-weight: 600;
+      color: var(--green-ink);
+      font-size: .95rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      max-width: 20ch;
+    }
+
+    .sec-body {
+      margin-left: calc(220px + 2rem);
+    }
+
+    p+p {
+      margin-top: 1rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-grid p {
+      max-width: 62ch;
+    }
+
+    .focus {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .focus h3 {
+      font-size: 1.25rem;
+      margin-bottom: .6rem;
+    }
+
+    .focus p {
+      color: var(--muted);
+      font-size: .98rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.1rem;
+      list-style: none;
+    }
+
+    .tags li {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--green-soft);
+      color: var(--green-ink);
+      border-radius: 8px;
+      padding: .38rem .7rem;
+      font-weight: 600;
+      font-size: .88rem;
+    }
+
+    /* Leadership */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
       align-items: start;
     }
 
-    .skill-card strong {
-      display: block;
-      margin-bottom: .45rem;
-      color: var(--primary)
-    }
-
-    .skill-card p {
-      font-size: .95rem;
-      line-height: 1.65rem;
-      color: var(--muted)
-    }
-
-    .timeline {
-      display: grid;
-      gap: 1rem;
+    .role-title {
+      font-size: 1.5rem;
     }
 
     .meta {
       color: var(--muted);
       font-size: .95rem;
-      margin-bottom: .55rem
+      margin-top: .25rem;
     }
 
-    .contact-card {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+    .ticks {
+      list-style: none;
+      margin-top: 1.2rem;
     }
 
-    footer {
-      text-align: center;
-      padding: 2.5rem 0;
-      color: var(--muted);
+    .ticks li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: .6rem;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0
-      }
-
-      to {
-        opacity: 1
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px)
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0)
-      }
-    }
-
-    /* =========================
-   SIDEBAR NAVIGATION
-    ========================= */
-
-    body {
-      padding-left: 270px;
-    }
-
-    .sidebar {
-      position: fixed;
+    .ticks li::before {
+      content: "\f00c";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
       left: 0;
-      top: 0;
-      width: 250px;
-      height: 100vh;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(20px);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      z-index: 1000;
+      top: .15rem;
+      font-size: .8rem;
+      color: var(--green);
     }
 
-    .sidebar-header {
-      padding: 2rem 1.5rem;
-      border-bottom: 1px solid var(--border);
+    .vision {
+      font-family: var(--font-head);
+      font-weight: 500;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      padding-left: 1.4rem;
+      border-left: 4px solid var(--amber);
     }
 
-    .sidebar-header h3 {
-      font-size: 1.1rem;
-      margin-bottom: .25rem;
-    }
-
-    .sidebar-header p {
+    .vision-by {
+      margin-top: 1rem;
+      padding-left: 1.4rem;
       color: var(--muted);
-      font-size: .85rem;
-      line-height: 1.4;
+      font-size: .95rem;
     }
 
-    .sidebar-nav {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem;
-    }
-
-    .sidebar-nav a {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      padding: .85rem 1rem;
-      margin-bottom: .45rem;
-      border-radius: 12px;
-      transition: all .25s ease;
-    }
-
-    .sidebar-nav a:hover {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      transform: translateX(4px);
-    }
-
-    .sidebar-nav a.active {
-      background: var(--accent);
-      color: white;
-    }
-
-    .sidebar-footer {
-      padding: 1rem;
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       border-top: 1px solid var(--border);
     }
 
-    .sidebar-footer a {
+    .service {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1rem;
+      padding: 1.6rem 1.5rem 1.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service:nth-child(odd) {
+      border-right: 1px solid var(--border);
+    }
+
+    .service:nth-child(even) {
+      padding-left: 1.5rem;
+    }
+
+    .service i {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: var(--green-ink);
+    }
+
+    .service h3 {
+      font-size: 1.2rem;
+      margin-bottom: .35rem;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: .98rem;
+    }
+
+    /* Skills */
+    .skills {
+      list-style: none;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      padding: 1.3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-row:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-row h3 {
+      font-size: 1.1rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      list-style: none;
+    }
+
+    .chips li {
+      font-size: .9rem;
+      padding: .3rem .65rem;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Featured */
+    .featured {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    .featured-top {
+      padding: 2.2rem 2.2rem 2rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: end;
+    }
+
+    .featured-top h3 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    }
+
+    .featured-top h3 a {
+      text-decoration: none;
+    }
+
+    .featured-top h3 a:hover {
+      color: var(--green-ink);
+    }
+
+    .featured-sub {
+      font-weight: 600;
+      color: var(--green-ink);
+      margin-top: .4rem;
+    }
+
+    .featured-top .lede {
+      margin-top: 1rem;
+      max-width: 60ch;
+    }
+
+    .badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: white;
+      gap: .45rem;
+      background: color-mix(in srgb, var(--amber) 16%, transparent);
+      color: var(--amber-ink);
+      border-radius: 8px;
+      padding: .35rem .7rem;
+      font-weight: 700;
+      font-size: .85rem;
+      margin-bottom: 1rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--green-soft);
+    }
+
+    .metric {
+      padding: 1.5rem 1.4rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric:last-child {
+      border-right: 0;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--green-ink);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: .45rem;
+      font-size: .92rem;
+      color: var(--text);
+    }
+
+    .featured-body {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2.5rem;
+      padding: 2rem 2.2rem 2.2rem;
+    }
+
+    .featured-body h4 {
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+    }
+
+    .featured-body h4+p,
+    .featured-body .ticks {
+      margin-top: 0;
+    }
+
+    .stack {
+      margin-top: 1.6rem;
+    }
+
+    /* Recent projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .project {
+      background: var(--surface);
       border: 1px solid var(--border);
-      margin-right: .5rem;
-      transition: .25s ease;
+      border-radius: 18px;
+      padding: 1.6rem;
+      transition: border-color .2s ease;
     }
 
-    .sidebar-footer a:hover {
-      background: var(--accent);
-      color: white;
+    .project:hover {
+      border-color: color-mix(in srgb, var(--green) 45%, var(--border));
     }
 
-    .container {
-      width: calc(100% - 2rem);
-      max-width: 1120px;
+    .project h3 {
+      font-size: 1.3rem;
+      margin-bottom: .5rem;
     }
 
-    .footer {
-      padding: 1.8rem 0;
-      font-size: .8rem
+    .project>p {
+      color: var(--muted);
+      font-size: .98rem;
     }
 
-    @media(max-width:760px) {
-      body {
-        padding-left: 0;
-      }
+    .project .ticks li {
+      font-size: .95rem;
+    }
 
-      .sidebar {
-        width: 100%;
-        height: auto;
-        bottom: 0;
-        top: auto;
+    .others {
+      margin-top: 2.6rem;
+    }
+
+    .others h3 {
+      font-size: 1.15rem;
+      margin-bottom: .9rem;
+    }
+
+    .other-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .other-list li {
+      padding-top: .9rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .other-list strong {
+      font-family: var(--font-head);
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .other-list a {
+      text-decoration: none;
+    }
+
+    .other-list a:hover {
+      color: var(--green-ink);
+    }
+
+    .other-list p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-top: .2rem;
+    }
+
+    /* Experience timeline */
+    .timeline {
+      list-style: none;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 150px;
+      top: .6rem;
+      bottom: .6rem;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .t-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 2.5rem;
+      position: relative;
+      padding-bottom: 2.6rem;
+    }
+
+    .t-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: 145px;
+      top: .45rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--green);
+    }
+
+    .t-when {
+      font-family: var(--font-head);
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      padding-right: 1.2rem;
+    }
+
+    .t-what h3 {
+      font-size: 1.35rem;
+    }
+
+    /* Certifications */
+    .certs {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 3rem;
+    }
+
+    .certs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .certs span {
+      color: var(--muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edu {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .edu i {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--amber) 16%, transparent);
+      color: var(--amber-ink);
+      font-size: 1.15rem;
+    }
+
+    .edu h3 {
+      font-size: 1.2rem;
+    }
+
+    .edu p {
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--green);
+      color: var(--on-green);
+      border-radius: 28px;
+      padding: clamp(2rem, 5vw, 3.6rem);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2.5rem;
+      align-items: end;
+    }
+
+    .contact h2 {
+      color: var(--on-green);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: .98;
+      letter-spacing: -0.04em;
+    }
+
+    .contact p {
+      margin-top: 1rem;
+      opacity: .9;
+      max-width: 44ch;
+    }
+
+    .contact-links {
+      list-style: none;
+    }
+
+    .contact-links li {
+      border-bottom: 1px solid color-mix(in srgb, var(--on-green) 28%, transparent);
+    }
+
+    .contact-links a,
+    .contact-links div {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: .95rem 0;
+      text-decoration: none;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-links a:hover {
+      opacity: .8;
+    }
+
+    .contact-links i {
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    .contact-links a:focus-visible {
+      outline-color: var(--on-green);
+    }
+
+    footer {
+      padding: 2.4rem 0 3rem;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+    @media (max-width: 1020px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 68px;
         left: 0;
         right: 0;
-        flex-direction: row;
-        border-right: none;
-        border-top: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: .2rem;
+        padding: .8rem 1.25rem 1.2rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
       }
 
-      .sidebar-header,
-      .sidebar-footer {
+      .nav.open {
+        display: flex;
+      }
+
+      .nav a {
+        padding: .75rem .9rem;
+        font-size: 1rem;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding-top: 3rem;
+      }
+
+      .stub {
+        transform: none;
+        max-width: 460px;
+      }
+
+      .sec-head {
+        grid-template-columns: 1fr;
+        gap: .4rem;
+      }
+
+      .sec-body {
+        margin-left: 0;
+      }
+
+      .about-grid,
+      .lead-grid,
+      .featured-top,
+      .featured-body,
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric:nth-child(2) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: .7rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 3.6rem 0;
+      }
+
+      .brand-name small {
         display: none;
       }
 
-      .sidebar-nav {
-        display: flex;
-        overflow-x: auto;
-        gap: .5rem;
-        padding: .75rem;
+      .services,
+      .projects,
+      .certs,
+      .other-list {
+        grid-template-columns: 1fr;
       }
 
-      .sidebar-nav a {
-        white-space: nowrap;
-        margin-bottom: 0;
+      .service,
+      .service:nth-child(even) {
+        padding: 1.4rem 0;
+        border-right: 0;
       }
 
-      .hero {
-        padding: 3.2rem 1.15rem;
-        border-radius: 24px
+      .service:nth-child(odd) {
+        border-right: 0;
       }
 
-      section {
-        padding: 3.1rem 0
+      .featured-top,
+      .featured-body {
+        padding-left: 1.3rem;
+        padding-right: 1.3rem;
       }
 
-      .two-col {
-        grid-template-columns: 1fr
+      .timeline::before {
+        left: 5px;
       }
 
-      .project-header {
-        display: block
+      .t-item {
+        grid-template-columns: 1fr;
+        gap: .3rem;
+        padding-left: 1.8rem;
       }
 
-      .project-label {
-        margin-top: .8rem
+      .t-item::before {
+        left: 0;
       }
 
+      .t-when {
+        text-align: left;
+        padding-right: 0;
+        font-size: .95rem;
+        color: var(--green-ink);
+      }
+    }
 
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <aside class="sidebar">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Targema Charles, back to top">
+        <!-- <span class="brand-mark" aria-hidden="true">TC</span> -->
+        <span class="brand-name">Targema Charles<small>Founder & CEO, VESETA Technologies Ltd</small></span>
+      </a>
 
-    <div class="sidebar-header">
-      <h3>Charles Targema</h3>
-      <p>
-        Founder & CEO<br>
-        VESETA Technologies Ltd.
-      </p>
+      <nav class="nav" id="site-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#what-i-do">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#featured-project">Featured</a>
+        <a href="#recent-projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="bar-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu"
+          aria-expanded="false" aria-controls="site-nav">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <nav class="sidebar-nav">
+  <main id="top">
+    <!-- HERO -->
+    <div class="wrap hero">
+      <div>
+        <div class="hero-id">
+          <img class="avatar" src="assets/images/Charles Targema.png" alt="Targema Charles" />
+          <p><strong>Founder & CEO, VESETA Technologies Ltd</strong>Abuja, Nigeria</p>
+        </div>
 
-      <a href="#about">
-        <i class="fa-solid fa-user"></i>
-        About
-      </a>
-
-      <a href="#leadership">
-        <i class="fa-solid fa-briefcase"></i>
-        Leadership
-      </a>
-
-      <a href="#what-i-do">
-        <i class="fa-solid fa-lightbulb"></i>
-        Services
-      </a>
-
-      <a href="#skills">
-        <i class="fa-solid fa-code"></i>
-        Skills
-      </a>
-
-      <a href="#featured-project">
-        <i class="fa-solid fa-star"></i>
-        Featured Project
-      </a>
-
-      <a href="#recent-projects">
-        <i class="fa-solid fa-diagram-project"></i>
-        Projects
-      </a>
-
-      <a href="#experience">
-        <i class="fa-solid fa-building"></i>
-        Experience
-      </a>
-
-      <a href="#certifications">
-        <i class="fa-solid fa-certificate"></i>
-        Certifications
-      </a>
-
-      <a href="#education">
-        <i class="fa-solid fa-graduation-cap"></i>
-        Education
-      </a>
-
-      <a href="#contact">
-        <i class="fa-solid fa-envelope"></i>
-        Contact
-      </a>
-
-    </nav>
-
-    <div class="sidebar-footer">
-      <a href="https://github.com/Targemac" target="_blank">
-        <i class="fab fa-github"></i>
-      </a>
-
-      <a href="https://www.linkedin.com/in/charles-targema" target="_blank">
-        <i class="fab fa-linkedin"></i>
-      </a>
-    </div>
-
-  </aside>
-
-  <div class="container">
-    <header>
-      <div class="hero">
-        <img class="avatar" src="assets/images/passport.jpg" alt="Targema Charles" />
         <h1>Targema Charles</h1>
-        <p class="tagline">
-          Founder & CEO | Technical Product Leader | Solutions Architect | Full-Stack Engineer
-        </p>
+
+        <ul class="roles" aria-label="Roles">
+          <li>Founder & CEO</li>
+          <li>Technical Product Leader</li>
+          <li>Solutions Architect</li>
+          <li>Full-Stack Engineer</li>
+        </ul>
+
         <p class="hero-summary">
           Founder of VESETA Technologies Ltd and technology leader passionate about helping organizations accelerate
           digital transformation through innovative SaaS platforms, enterprise systems, compliance solutions, and
@@ -685,74 +1352,85 @@
         </p>
 
         <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/Targemac" target="_blank" rel="noopener noreferrer"><i
-              class="fab fa-github"></i> GitHub</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/charles-targema" target="_blank"
-            rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-          <a class="btn btn-secondary" href="mailto:targemac@gmail.com"><i class="fa-solid fa-envelope"></i> Contact
-            Me</a>
-        </div>
-
-        <div class="quick-stats" aria-label="Professional highlights">
-          <div class="stat"><strong>7+ Years</strong><span>Founder & CEO VESETA Technologies Ltd</span></div>
-          <!-- <div class="stat"><strong>7+ Years</strong><span>Product & engineering experience</span></div> -->
-          <!-- <div class="stat"><strong>10,000+</strong><span>Invoices processed on TED</span></div> -->
-          <div class="stat"><strong>25+</strong><span>Businesses supported</span></div>
-          <div class="stat"><strong>3x</strong><span>Processing speed improvement</span></div>
+          <a class="btn btn-primary" href="mailto:targemac@gmail.com"><i class="fa-solid fa-envelope"
+              aria-hidden="true"></i> Contact me</a>
+          <a class="btn btn-ghost" href="https://github.com/Targemac" target="_blank" rel="noopener noreferrer"><i
+              class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/charles-targema" target="_blank"
+            rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
         </div>
       </div>
-    </header>
 
-    <main>
-      <section id="about">
-        <p class="section-kicker">About</p>
-        <h2>Building products where engineering, strategy, and execution meet.</h2>
-        <div class="two-col">
+      <aside class="stub" aria-label="Professional highlights">
+        <div class="stub-head">
+          <div>
+            <h2>Highlights</h2>
+            <p>Targema Charles, Abuja</p>
+          </div>
+          <div class="stub-ref">Ref. TC-2026<br>VESETA Technologies</div>
+        </div>
+        <ul class="stub-lines">
+          <li><span>Years of experience</span><strong>7+</strong></li>
+          <li><span>Businesses supported</span><strong>25+</strong></li>
+          <li><span>Processing speed improvement</span><strong>3×</strong></li>
+        </ul>
+        <div class="stub-foot">
+          <span>Software · Compliance · Delivery</span>
+          <span class="stamp"><i class="fa-solid fa-check" aria-hidden="true"></i> Validated</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">About</p>
+          <h2>Building products where engineering, strategy, and execution meet.</h2>
+        </div>
+        <div class="sec-body about-grid">
           <div>
             <p>
               I’m a <strong>Founder, Technology Leader, Solutions Architect, and Full-Stack Engineer</strong> with over
-              7 years of
-              experience building scalable software solutions across fintech, compliance, e-invoicing, enterprise
-              workflow automation, identity verification, and digital transformation initiatives.
+              7 years of experience building scalable software solutions across fintech, compliance, e-invoicing,
+              enterprise workflow automation, identity verification, and digital transformation initiatives.
             </p>
             <p>
               As the <strong>Founder & CEO</strong> of VESETA Technologies Ltd, I lead the design, development, and
-              delivery of
-              technology solutions that help businesses improve efficiency, strengthen compliance, and accelerate
-              growth. My expertise spans software engineering, product strategy, solution architecture, stakeholder
-              management, and business transformation.
+              delivery of technology solutions that help businesses improve efficiency, strengthen compliance, and
+              accelerate growth. My expertise spans software engineering, product strategy, solution architecture,
+              stakeholder management, and business transformation.
             </p>
           </div>
-          <div class="card">
-            <h3>Current Focus</h3>
+          <div class="focus">
+            <h3>Current focus</h3>
             <p>
-              My recent work focuses on regulatory technology, e-invoicing compliance, enterprise SaaS products, mobile
-              workforce applications, client onboarding systems, and project delivery frameworks.
+              Regulatory technology, e-invoicing compliance, enterprise SaaS products, mobile workforce applications,
+              client onboarding systems, and project delivery frameworks.
             </p>
-            <div class="pill-wrap">
-              <span class="pill"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</span>
-              <span class="pill"><i class="fa-solid fa-file-invoice"></i> E-Invoicing</span>
-              <span class="pill"><i class="fa-solid fa-diagram-project"></i> SaaS Architecture</span>
-              <span class="pill"><i class="fa-solid fa-people-arrows"></i> Client Onboarding</span>
-            </div>
+            <ul class="tags">
+              <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Mobile apps</li>
+              <li><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> E-invoicing</li>
+              <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> SaaS architecture</li>
+              <li><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> Client onboarding</li>
+            </ul>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="leadership">
-        <p class="section-kicker">Leadership</p>
-
-        <h2>Building businesses through technology and innovation.</h2>
-
-        <div class="grid">
-
-          <div class="card">
-            <h3>Founder & CEO</h3>
-            <p class="meta">
-              VESETA Technologies Ltd | 2026 – Present
-            </p>
-
-            <ul>
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">Leadership</p>
+          <h2>Building businesses through technology and innovation.</h2>
+        </div>
+        <div class="sec-body lead-grid">
+          <div>
+            <h3 class="role-title">Founder & CEO</h3>
+            <p class="meta">VESETA Technologies Ltd, 2026 – present</p>
+            <ul class="ticks">
               <li>Lead company strategy, growth initiatives, and service delivery.</li>
               <li>Drive digital transformation projects for public and private sector organizations.</li>
               <li>Oversee software engineering, solution architecture, and project execution.</li>
@@ -760,111 +1438,174 @@
               <li>Mentor technology professionals and emerging innovators.</li>
             </ul>
           </div>
+          <div>
+            <p class="vision">
+              My vision is to leverage technology, innovation, and leadership to empower businesses, create
+              opportunities for young professionals, and contribute to sustainable economic development across Africa.
+            </p>
+            <p class="vision-by">Vision</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="card">
-            <h3>Vision</h3>
+    <!-- SERVICES -->
+    <section id="what-i-do">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">What I do</p>
+          <h2>From product idea to production delivery.</h2>
+        </div>
+        <div class="services">
+          <div class="service"><i class="fa-solid fa-code" aria-hidden="true"></i>
+            <div>
+              <h3>Full-stack product development</h3>
+              <p>Designing and building scalable web platforms with clean frontend architecture, robust APIs, and
+                database-driven workflows.</p>
+            </div>
+          </div>
+          <div class="service"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+            <div>
+              <h3>Mobile app development</h3>
+              <p>Building mobile-first applications using React Native, Expo, TypeScript, and Tailwind/NativeWind
+                patterns.</p>
+            </div>
+          </div>
+          <div class="service"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            <div>
+              <h3>Technology leadership & product strategy</h3>
+              <p>Leading product strategy, business transformation initiatives, technical roadmaps, and
+                cross-functional delivery teams.</p>
+            </div>
+          </div>
+          <div class="service"><i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+            <div>
+              <h3>API & system design</h3>
+              <p>Designing secure APIs, integration workflows, and scalable architectures for enterprise and
+                compliance platforms.</p>
+            </div>
+          </div>
+          <div class="service"><i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+            <div>
+              <h3>Client onboarding & implementation</h3>
+              <p>Managing phased onboarding, training, registration, go-live readiness, and post-launch support for
+                enterprise clients.</p>
+            </div>
+          </div>
+          <div class="service"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <div>
+              <h3>Project governance</h3>
+              <p>Creating tracking systems that improve visibility, ownership, accountability, and delivery discipline
+                across teams.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <p>
-              My vision is to leverage technology, innovation, and leadership to empower
-              businesses, create opportunities for young professionals, and contribute
-              to sustainable economic development across Africa.
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">Skills</p>
+          <h2>Technical, product, and delivery capabilities.</h2>
+        </div>
+        <ul class="skills">
+          <li class="skill-row">
+            <h3>Frontend & mobile</h3>
+            <ul class="chips">
+              <li>React.js</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>JavaScript</li>
+              <li>Tailwind CSS</li><li>NativeWind</li><li>HTML5</li><li>CSS3</li><li>Responsive UI/UX</li>
+              <li>Reusable component architecture</li>
+            </ul>
+          </li>
+          <li class="skill-row">
+            <h3>Backend & APIs</h3>
+            <ul class="chips">
+              <li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>GraphQL</li><li>Authentication</li>
+              <li>Authorization</li><li>API integrations</li><li>Service-oriented architecture</li>
+            </ul>
+          </li>
+          <li class="skill-row">
+            <h3>Database & data</h3>
+            <ul class="chips">
+              <li>MySQL</li><li>MongoDB</li><li>Schema design</li><li>Raw SQL query design</li><li>Migrations</li>
+              <li>Seed data automation</li><li>Data validation</li><li>Reporting structures</li>
+            </ul>
+          </li>
+          <li class="skill-row">
+            <h3>Executive leadership & strategy</h3>
+            <ul class="chips">
+              <li>Technology strategy</li><li>Digital transformation</li><li>Business development</li>
+              <li>Stakeholder management</li><li>Product leadership</li><li>Team leadership</li>
+              <li>Solution delivery</li><li>Strategic planning</li>
+            </ul>
+          </li>
+          <li class="skill-row">
+            <h3>DevOps & delivery</h3>
+            <ul class="chips">
+              <li>GitHub Actions</li><li>CI/CD workflows</li><li>FTP deployment</li><li>Production deployment</li>
+              <li>Environment setup</li><li>Version control</li><li>Release documentation</li>
+            </ul>
+          </li>
+          <li class="skill-row">
+            <h3>Compliance & business systems</h3>
+            <ul class="chips">
+              <li>E-invoicing compliance</li><li>NRS/FIRS workflows</li><li>VAT & tax process automation</li>
+              <li>SLA documentation</li><li>Enterprise workflow automation</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT -->
+    <section id="featured-project">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">Featured project</p>
+          <h2>Helping Nigerian businesses meet e-invoicing rules.</h2>
+        </div>
+
+        <article class="featured">
+          <div class="featured-top">
+            <div>
+              <span class="badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Compliance SaaS</span>
+              <h3><a href="https://einvoice.tsentineltech.com" target="_blank" rel="noopener noreferrer">TED
+                  E-Invoicing Platform <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.5em"
+                    aria-hidden="true"></i></a></h3>
+              <p class="featured-sub">Regulatory e-invoicing & tax compliance platform</p>
+            </div>
+            <p class="lede">
+              A full-scale enterprise platform built to enable Nigerian businesses comply with NRS/FIRS e-invoicing
+              requirements. The platform supports invoice generation, validation, secure transmission, activity
+              tracking, client onboarding, and compliance reporting.
             </p>
           </div>
 
-        </div>
-      </section>
-
-      <section id="what-i-do">
-        <p class="section-kicker">What I Do</p>
-        <h2>From product idea to production delivery.</h2>
-        <div class="grid">
-          <div class="card"><i class="fa-solid fa-code icon"></i><strong>Full-Stack Product Development</strong>
-            <p>Designing and building scalable web platforms with clean frontend architecture, robust APIs, and
-              database-driven workflows.</p>
-          </div>
-          <div class="card"><i class="fa-solid fa-mobile-screen icon"></i><strong>Mobile App Development</strong>
-            <p>Building mobile-first applications using React Native, Expo, TypeScript, and Tailwind/NativeWind
-              patterns.</p>
-          </div>
-          <div class="card"><i class="fa-solid fa-lightbulb icon"></i><strong>Technology Leadership & Product
-              Strategy</strong>
-            <p>Leading product strategy, business transformation initiatives, technical roadmaps, and cross-functional
-              delivery teams.</p>
-          </div>
-          <div class="card"><i class="fa-solid fa-network-wired icon"></i><strong>API & System Design</strong>
-            <p>Designing secure APIs, integration workflows, and scalable architectures for enterprise and compliance
-              platforms.</p>
-          </div>
-          <div class="card"><i class="fa-solid fa-users-gear icon"></i><strong>Client Onboarding &
-              Implementation</strong>
-            <p>Managing phased onboarding, training, registration, go-live readiness, and post-launch support for
-              enterprise clients.</p>
-          </div>
-          <div class="card"><i class="fa-solid fa-chart-line icon"></i><strong>Project Governance</strong>
-            <p>Creating tracking systems that improve visibility, ownership, accountability, and delivery discipline
-              across teams.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills">
-        <p class="section-kicker">Skills</p>
-        <h2>Technical, product, and delivery capabilities.</h2>
-        <div class="grid">
-          <div class="card skill-card"><strong>Frontend & Mobile</strong>
-            <p>React.js, React Native, Expo, TypeScript, JavaScript, Tailwind CSS, NativeWind, HTML5, CSS3, responsive
-              UI/UX, reusable component architecture.</p>
-          </div>
-          <div class="card skill-card"><strong>Backend & APIs</strong>
-            <p>Node.js, Express.js, REST APIs, GraphQL, authentication, authorization, API integrations,
-              service-oriented architecture.</p>
-          </div>
-          <div class="card skill-card"><strong>Database & Data</strong>
-            <p>MySQL, MongoDB, schema design, raw SQL query design, migrations, seed data automation, data validation,
-              reporting structures.</p>
-          </div>
-          <div class="card skill-card"><strong>Executive Leadership & Strategy</strong>
-            <p>Technology strategy, digital transformation, business development, stakeholder management, product
-              leadership, team leadership, solution delivery, and strategic planning.</p>
-          </div>
-          <div class="card skill-card"><strong>DevOps & Delivery</strong>
-            <p>GitHub Actions, CI/CD workflows, FTP deployment, production deployment, environment setup, version
-              control, release documentation.</p>
-          </div>
-          <div class="card skill-card"><strong>Compliance & Business Systems</strong>
-            <p>E-invoicing compliance, NRS/FIRS workflows, VAT and tax process automation, SLA documentation, enterprise
-              workflow automation.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="featured-project">
-        <p class="section-kicker">Featured Project</p>
-        <h2>TED E-Invoicing Platform</h2>
-        <div class="card featured-card">
-          <div class="project-header">
-            <div>
-              <h3><a href="https://einvoice.tsentineltech.com" target="_blank" rel="noopener noreferrer">TED E-Invoicing
-                  Platform</a></h3>
-              <p><strong>Regulatory E-Invoicing & Tax Compliance Platform</strong></p>
-            </div>
-            <span class="project-label"><i class="fa-solid fa-shield-halved"></i> Compliance SaaS</span>
+          <div class="metrics" aria-label="Impact metrics">
+            <div class="metric"><strong>10,000+</strong><span>Invoices processed</span></div>
+            <div class="metric"><strong>100+</strong><span>Businesses supported</span></div>
+            <div class="metric"><strong>60%</strong><span>Less manual reporting</span></div>
+            <div class="metric"><strong>3×</strong><span>Faster processing</span></div>
           </div>
 
-          <p>
-            A full-scale enterprise platform built to enable Nigerian businesses comply with NRS/FIRS e-invoicing
-            requirements. The platform supports invoice generation, validation, secure transmission, activity tracking,
-            client onboarding, and compliance reporting.
-          </p>
-
-          <div class="two-col" style="margin-top:1.1rem;">
+          <div class="featured-body">
             <div>
               <h4>Problem</h4>
-              <p>Businesses needed a reliable way to generate standardized invoices, validate invoice data, and transmit
-                compliant records securely to regulatory systems.</p>
-
-              <h4 style="margin-top:1rem;">What I Built / Led</h4>
-              <ul>
+              <p>Businesses needed a reliable way to generate standardized invoices, validate invoice data, and
+                transmit compliant records securely to regulatory systems.</p>
+              <div class="stack">
+                <h4>Tech stack</h4>
+                <ul class="chips">
+                  <li>React.js</li><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>REST APIs</li>
+                  <li>Tailwind CSS</li><li>GitHub Actions</li><li>CI/CD</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <h4>What I built and led</h4>
+              <ul class="ticks">
                 <li>Full-stack web platform for invoice generation and compliance</li>
                 <li>API-driven architecture for ERP/accounting software integration</li>
                 <li>Invoice validation workflow and IRN generation support</li>
@@ -874,234 +1615,270 @@
                 <li>Client onboarding, training, test phase, and production readiness support</li>
               </ul>
             </div>
-
-            <div class="card">
-              <h4>Impact Metrics</h4>
-              <ul>
-                <li>Processed 10,000+ invoices</li>
-                <li>Supported 100+ businesses</li>
-                <li>Reduced manual reporting by 60%</li>
-                <li>Improved processing speed by 3x</li>
-                <li>Supported enterprise e-invoicing onboarding and compliance delivery</li>
-              </ul>
-              <p style="margin-top:1rem;"><strong>Tech Stack:</strong> React.js, Node.js, Express.js, MySQL, REST APIs,
-                Tailwind CSS, GitHub Actions, CI/CD.</p>
-            </div>
           </div>
-        </div>
-      </section>
+        </article>
+      </div>
+    </section>
 
-      <section id="recent-projects">
-        <p class="section-kicker">Recent Projects</p>
-        <h2>New workstreams and expanded capabilities.</h2>
-        <div class="grid">
-          <div class="card project">
+    <!-- RECENT PROJECTS -->
+    <section id="recent-projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">Recent projects</p>
+          <h2>New workstreams and expanded capabilities.</h2>
+        </div>
+
+        <div class="projects">
+          <article class="project">
             <h3>Field Service Management Mobile App</h3>
-            <p>A production-grade mobile application concept for field teams, client visits, operational tasks, service
-              execution, and mobile-first workflow management.</p>
-            <ul>
+            <p>A production-grade mobile application concept for field teams, client visits, operational tasks,
+              service execution, and mobile-first workflow management.</p>
+            <ul class="ticks" style="margin-top:1rem">
               <li>React Native, Expo, TypeScript, and NativeWind frontend architecture</li>
               <li>Reusable mobile components including cards, inputs, timelines, action buttons, and page containers
               </li>
               <li>Operational screens, dashboard flows, client records, visits, tasks, search, and activity tracking
               </li>
-              <li>Planned capabilities include authentication, offline storage, push notifications, camera/GPS, QR
-                scanning, and background sync</li>
+              <li>Planned: authentication, offline storage, push notifications, camera/GPS, QR scanning, and
+                background sync</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="card project">
+          <article class="project">
             <h3>TED Client Onboarding & Activity Tracking System</h3>
-            <p>A structured project governance framework for tracking client details, implementation phases, activities,
-              account managers, current status, and next actions.</p>
-            <ul>
+            <p>A structured project governance framework for tracking client details, implementation phases,
+              activities, account managers, current status, and next actions.</p>
+            <ul class="ticks" style="margin-top:1rem">
               <li>Client onboarding pipeline design</li>
               <li>Phase-based implementation tracking</li>
               <li>Activity logging and ownership visibility</li>
               <li>Designed to improve coordination, accountability, and follow-up discipline</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="card project">
+          <article class="project">
             <h3>EMBOZI</h3>
             <p>A product planning and functional specification workstream involving requirements interpretation,
               workflow analysis, and implementation thinking.</p>
-            <ul>
+            <ul class="ticks" style="margin-top:1rem">
               <li>Functional specification review</li>
               <li>Business requirement interpretation</li>
               <li>Feature planning and system behavior mapping</li>
               <li>Product architecture and workflow design support</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="card project">
+          <article class="project">
             <h3>Tsentinel ERP / Multi-Tenant SaaS Platform</h3>
             <p>An enterprise SaaS initiative focused on workflow automation, multi-party collaboration, role-based
               access control, and modular product architecture.</p>
-            <ul>
+            <ul class="ticks" style="margin-top:1rem">
               <li>Multi-tenant SaaS design</li>
               <li>Admin user management workflows</li>
               <li>Role-based access and permissions planning</li>
               <li>Scalable frontend/backend architecture</li>
             </ul>
+          </article>
+        </div>
+
+        <div class="others" id="other-projects">
+          <h3>Other systems delivered</h3>
+          <ul class="other-list">
+            <li>
+              <strong><a href="https://myidvs.com" target="_blank" rel="noopener noreferrer">myIDVS <i
+                    class="fa-solid fa-arrow-up-right-from-square" style="font-size:.65em"
+                    aria-hidden="true"></i></a></strong>
+              <p>Identity management and verification system.</p>
+            </li>
+            <li>
+              <strong>EFLoc App (INEC)</strong>
+              <p>Geospatial polling unit mapping system using ArcGIS.</p>
+            </li>
+            <li>
+              <strong>CEMS – NOTAP</strong>
+              <p>Client evaluation and automation platform.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">Experience</p>
+          <h2>Leadership, engineering, and product delivery.</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="t-item">
+            <div class="t-when">2026 – now</div>
+            <div class="t-what">
+              <h3>Founder & CEO</h3>
+              <p class="meta">VESETA Technologies Ltd</p>
+              <ul class="ticks">
+                <li>Founded and lead a technology and business solutions company delivering enterprise software and
+                  digital transformation services.</li>
+                <li>Define company strategy, service offerings, and operational processes.</li>
+                <li>Lead software engineering, product delivery, and stakeholder engagement.</li>
+                <li>Drive business development, partnerships, and customer success initiatives.</li>
+                <li>Oversee end-to-end project execution from requirements gathering through deployment and support.
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="t-item">
+            <div class="t-when">2022 – now</div>
+            <div class="t-what">
+              <h3>Lead Products & Applications Developer</h3>
+              <p class="meta">T-One Technologies Ltd</p>
+              <ul class="ticks">
+                <li>Lead product development, software engineering, and implementation across enterprise SaaS,
+                  compliance, and workflow automation platforms.</li>
+                <li>Manage technical delivery for the TED E-Invoicing Platform and support NRS/FIRS e-invoicing
+                  implementation activities.</li>
+                <li>Coordinate client onboarding, training, registration, testing, go-live readiness, and post-launch
+                  support.</li>
+                <li>Design implementation phases, project tracking workflows, reusable architectures, and API-based
+                  systems.</li>
+                <li>Collaborate with internal teams and external stakeholders to translate business requirements into
+                  production-ready solutions.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="t-item">
+            <div class="t-when">2021 – 2022</div>
+            <div class="t-what">
+              <h3>Web Development Instructor</h3>
+              <p class="meta">Torbita</p>
+              <ul class="ticks">
+                <li>Trained and mentored learners in modern web development concepts.</li>
+                <li>Taught practical frontend and backend development skills through real-world project work.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS + EDUCATION -->
+    <section id="certifications">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-label">Credentials</p>
+          <h2>Certifications and education.</h2>
+        </div>
+
+        <ul class="certs">
+          <li>Agile Management <span>2025</span></li>
+          <li>Business Process Management <span>2025</span></li>
+          <li>IT Business Analysis <span>2025</span></li>
+          <li>Product Management <span>2025</span></li>
+          <li>Data Protection Officer <span>2024</span></li>
+          <li>Project Management <span>2021</span></li>
+          <li>CCNA <span>2021</span></li>
+        </ul>
+
+        <div class="edu" id="education" style="margin-top:2.4rem">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          <div>
+            <h3>B.Eng. Electrical Electronics Engineering</h3>
+            <p>Afe Babalola University, Ado-Ekiti (ABUAD)</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="other-projects">
-        <p class="section-kicker">Other Projects</p>
-        <h2>Additional systems delivered.</h2>
-        <div class="grid">
-          <div class="card project">
-            <h3><a href="https://myidvs.com" target="_blank" rel="noopener noreferrer">myIDVS</a></h3>
-            <p>Identity management and verification system.</p>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Let’s build something practical and scalable.</h2>
+            <p>Have a compliance, SaaS, or digital transformation project in mind? Send me an email and I’ll get back
+              to you.</p>
           </div>
-          <div class="card project">
-            <h3>EFLoc App (INEC)</h3>
-            <p>Geospatial polling unit mapping system using ArcGIS.</p>
-          </div>
-          <div class="card project">
-            <h3>CEMS – NOTAP</h3>
-            <p>Client evaluation and automation platform.</p>
-          </div>
+          <ul class="contact-links">
+            <li><a href="mailto:targemac@gmail.com"><i class="fa-solid fa-envelope"
+                  aria-hidden="true"></i>targemac@gmail.com</a></li>
+            <li><a href="https://github.com/Targemac" target="_blank" rel="noopener noreferrer"><i
+                  class="fab fa-github" aria-hidden="true"></i>github.com/Targemac</a></li>
+            <li><a href="https://www.linkedin.com/in/charles-targema" target="_blank" rel="noopener noreferrer"><i
+                  class="fab fa-linkedin" aria-hidden="true"></i>linkedin.com/in/charles-targema</a></li>
+            <li>
+              <div><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Abuja, Nigeria</div>
+            </li>
+          </ul>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <section id="experience">
-        <p class="section-kicker">Experience</p>
-        <h2>Leadership, engineering, and product delivery.</h2>
-
-        <div class="timeline">
-
-          <div class="card">
-            <h3>Founder & CEO</h3>
-
-            <p class="meta">
-              VESETA Technologies Ltd | 2026 – Present
-            </p>
-
-            <ul>
-              <li>Founded and lead a technology and business solutions company delivering enterprise software and
-                digital transformation services.</li>
-              <li>Define company strategy, service offerings, and operational processes.</li>
-              <li>Lead software engineering, product delivery, and stakeholder engagement.</li>
-              <li>Drive business development, partnerships, and customer success initiatives.</li>
-              <li>Oversee end-to-end project execution from requirements gathering through deployment and support.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Lead Products & Applications Developer</h3>
-            <p class="meta">T-One Technologies Ltd | 2022 – Present</p>
-            <ul>
-              <li>Lead product development, software engineering, and implementation across enterprise SaaS, compliance,
-                and workflow automation platforms.</li>
-              <li>Manage technical delivery for the TED E-Invoicing Platform and support NRS/FIRS e-invoicing
-                implementation activities.</li>
-              <li>Coordinate client onboarding, training, registration, testing, go-live readiness, and post-launch
-                support.</li>
-              <li>Design implementation phases, project tracking workflows, reusable architectures, and API-based
-                systems.</li>
-              <li>Collaborate with internal teams and external stakeholders to translate business requirements into
-                production-ready solutions.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Web Development Instructor</h3>
-            <p class="meta">Torbita | 2021 – 2022</p>
-            <ul>
-              <li>Trained and mentored learners in modern web development concepts.</li>
-              <li>Taught practical frontend and backend development skills through real-world project work.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="certifications">
-        <p class="section-kicker">Certifications</p>
-        <h2>Professional development.</h2>
-        <div class="grid">
-          <div class="card">Agile Management – 2025</div>
-          <div class="card">Business Process Management – 2025</div>
-          <div class="card">IT Business Analysis – 2025</div>
-          <div class="card">Product Management – 2025</div>
-          <div class="card">Data Protection Officer – 2024</div>
-          <div class="card">Project Management – 2021</div>
-          <div class="card">CCNA – 2021</div>
-        </div>
-      </section>
-
-      <section id="education">
-        <p class="section-kicker">Education</p>
-        <h2>Academic background.</h2>
-        <div class="card">
-          <p><strong>B.Eng. Electrical Electronics Engineering</strong> – ABUAD</p>
-        </div>
-      </section>
-
-      <section id="contact">
-        <p class="section-kicker">Contact</p>
-        <h2>Let’s build something practical and scalable.</h2>
-        <div class="contact-card">
-          <div class="card"><i class="fa-solid fa-envelope icon"></i><strong>Email</strong>
-            <p><a href="mailto:targemac@gmail.com">targemac@gmail.com</a></p>
-          </div>
-          <div class="card"><i class="fa-solid fa-location-dot icon"></i><strong>Location</strong>
-            <p>Abuja, Nigeria</p>
-          </div>
-          <div class="card"><i class="fab fa-github icon"></i><strong>GitHub</strong>
-            <p><a href="https://github.com/Targemac" target="_blank" rel="noopener noreferrer">github.com/Targemac</a>
-            </p>
-          </div>
-          <div class="card"><i class="fab fa-linkedin icon"></i><strong>LinkedIn</strong>
-            <p><a href="https://www.linkedin.com/in/charles-targema" target="_blank"
-                rel="noopener noreferrer">linkedin.com/in/charles-targema</a></p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      © <span id="year"></span> Targema Charles. Founder & CEO, VESETA Technologies Ltd • Technical Product Leader •
-      Solutions Architect • Full-Stack Engineer
-    </footer>
-  </div>
-
-
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Targema Charles</span>
+      <span>Founder & CEO, VESETA Technologies Ltd</span>
+    </div>
+  </footer>
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    const sections = document.querySelectorAll("section");
-    const navLinks = document.querySelectorAll(".sidebar-nav a");
+    /* ---------- Theme toggle ---------- */
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-    window.addEventListener("scroll", () => {
+    function currentTheme() {
+      return root.getAttribute("data-theme") || (darkQuery.matches ? "dark" : "light");
+    }
 
-      let current = "";
+    function syncThemeLabel() {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      themeBtn.setAttribute("aria-label", "Switch to " + next + " mode");
+    }
 
-      sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 200;
-        const sectionHeight = section.clientHeight;
-
-        if (scrollY >= sectionTop) {
-          current = section.getAttribute("id");
-        }
-
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove("active");
-
-        if (
-          link.getAttribute("href") === "#" + current
-        ) {
-          link.classList.add("active");
-        }
-      });
+    themeBtn.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) { }
+      syncThemeLabel();
     });
+
+    darkQuery.addEventListener("change", syncThemeLabel);
+    syncThemeLabel();
+
+    /* ---------- Mobile menu ---------- */
+    const nav = document.getElementById("site-nav");
+    const menuBtn = document.getElementById("menu-toggle");
+
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuBtn.innerHTML = open
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+    /* ---------- Active section in nav ---------- */
+    const links = [...nav.querySelectorAll("a")];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    document.querySelectorAll("main section[id]").forEach(s => observer.observe(s));
   </script>
 
 </body>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Targema Charles | Founder & CEO | Solutions Architect</title>
+
+  <!-- SEO Meta -->
+  <meta name="author" content="Targema Charles" />
+  <meta name="description"
+    content="Targema Charles is the Founder & CEO of VESETA Technologies Ltd, a Technical Product Leader, Solutions Architect, and Full-Stack Engineer building scalable SaaS, e-invoicing, compliance, ERP, and enterprise workflow solutions." />
+  <meta name="keywords"
+    content="Targema Charles, Founder and CEO, VESETA Technologies Ltd, Technical Product Leader, Solutions Architect, Full Stack Engineer, Digital Transformation Consultant, React Developer, Node.js Developer, SaaS Architect, Enterprise Software, E-Invoicing, ERP Solutions, Nigeria" />
+
+
+
+
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Targema Charles | Founder & CEO | Solutions Architect" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description"
+    content="Founder of VESETA Technologies Ltd, Technical Product Leader, Solutions Architect, and Full-Stack Engineer helping organizations accelerate digital transformation." />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Targema Charles | Founder & CEO | Solutions Architect" />
+  <meta name="twitter:description"
+    content="Founder, Technology Leader, Solutions Architect, and Full-Stack Engineer helping businesses scale through technology." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --primary: #0f172a;
+      --accent: #00a651;
+      --accent-dark: #087f44;
+      --accent-soft: #e8fff2;
+      --orange: #f49e17;
+      --purple: #5a2d82;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0, 166, 81, 0.12), transparent 32rem),
+        radial-gradient(circle at top right, rgba(244, 158, 23, 0.13), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1120px;
+      margin: auto;
+    }
+
+    .section-kicker {
+      color: var(--accent-dark);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      margin-bottom: .45rem;
+    }
+
+    header {
+      padding: 2rem 0 0;
+      animation: fadeIn 1s ease;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .88)),
+        linear-gradient(135deg, rgba(0, 166, 81, .13), rgba(244, 158, 23, .13), rgba(90, 45, 130, .12));
+      padding: 4.5rem 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero:before,
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      filter: blur(12px);
+      opacity: .2;
+      pointer-events: none;
+    }
+
+    .hero:before {
+      background: var(--accent);
+      left: -90px;
+      top: -90px
+    }
+
+    .hero:after {
+      background: var(--orange);
+      right: -90px;
+      bottom: -90px
+    }
+
+    .avatar {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      object-fit: cover;
+      border-radius: 36px;
+      margin-bottom: 1.25rem;
+      border: 5px solid #fff;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, .16);
+      z-index: 1;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -.055em;
+      color: var(--primary);
+    }
+
+    .tagline {
+      position: relative;
+      z-index: 1;
+      margin: 1rem auto 0;
+      max-width: 860px;
+      color: #334155;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 600;
+    }
+
+    .hero-summary {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: 1rem auto 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .cta {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.7rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      text-decoration: none;
+      padding: .85rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: .25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px)
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border-color: var(--border)
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      transform: translateY(-2px)
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1.6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    section {
+      padding: 4.2rem 0
+    }
+
+    section p {
+      line-height: 1.85rem;
+      color: #334155;
+    }
+
+    h2 {
+      margin-bottom: 1.2rem;
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -.03em;
+      border-left: 5px solid var(--accent);
+      padding-left: .8rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: .55rem;
+      color: var(--primary)
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin-bottom: .3rem;
+      color: var(--primary)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: .25s ease;
+      animation: fadeUp .6s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: rgba(0, 166, 81, .28);
+    }
+
+    .icon {
+      color: var(--accent);
+      margin-right: .5rem
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: 1rem
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid rgba(0, 166, 81, .18);
+      border-radius: 999px;
+      padding: .48rem .75rem;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .project {
+      margin-bottom: 1rem
+    }
+
+    .featured-card {
+      padding: 1.5rem;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .9)),
+        linear-gradient(120deg, rgba(0, 166, 81, .09), rgba(244, 158, 23, .08));
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .project-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: #fff7ed;
+      color: #9a4d00;
+      border: 1px solid #fed7aa;
+      border-radius: 999px;
+      padding: .42rem .72rem;
+      font-weight: 800;
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin-top: .65rem;
+      line-height: 1.85rem;
+      color: #334155
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    .skill-card strong {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--primary)
+    }
+
+    .skill-card p {
+      font-size: .95rem;
+      line-height: 1.65rem;
+      color: var(--muted)
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: .55rem
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 0;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* =========================
+   SIDEBAR NAVIGATION
+    ========================= */
+
+    body {
+      padding-left: 270px;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 250px;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+    }
+
+    .sidebar-header {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header h3 {
+      font-size: 1.1rem;
+      margin-bottom: .25rem;
+    }
+
+    .sidebar-header p {
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.4;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: .85rem 1rem;
+      margin-bottom: .45rem;
+      border-radius: 12px;
+      transition: all .25s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      transform: translateX(4px);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .sidebar-footer {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-footer a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid var(--border);
+      margin-right: .5rem;
+      transition: .25s ease;
+    }
+
+    .sidebar-footer a:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .container {
+      width: calc(100% - 2rem);
+      max-width: 1120px;
+    }
+
+    .footer {
+      padding: 1.8rem 0;
+      font-size: .8rem
+    }
+
+    @media(max-width:760px) {
+      body {
+        padding-left: 0;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        bottom: 0;
+        top: auto;
+        left: 0;
+        right: 0;
+        flex-direction: row;
+        border-right: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .sidebar-header,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .sidebar-nav {
+        display: flex;
+        overflow-x: auto;
+        gap: .5rem;
+        padding: .75rem;
+      }
+
+      .sidebar-nav a {
+        white-space: nowrap;
+        margin-bottom: 0;
+      }
+
+      .hero {
+        padding: 3.2rem 1.15rem;
+        border-radius: 24px
+      }
+
+      section {
+        padding: 3.1rem 0
+      }
+
+      .two-col {
+        grid-template-columns: 1fr
+      }
+
+      .project-header {
+        display: block
+      }
+
+      .project-label {
+        margin-top: .8rem
+      }
+
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-header">
+      <h3>Charles Targema</h3>
+      <p>
+        Founder & CEO<br>
+        VESETA Technologies Ltd.
+      </p>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a href="#about">
+        <i class="fa-solid fa-user"></i>
+        About
+      </a>
+
+      <a href="#leadership">
+        <i class="fa-solid fa-briefcase"></i>
+        Leadership
+      </a>
+
+      <a href="#what-i-do">
+        <i class="fa-solid fa-lightbulb"></i>
+        Services
+      </a>
+
+      <a href="#skills">
+        <i class="fa-solid fa-code"></i>
+        Skills
+      </a>
+
+      <a href="#featured-project">
+        <i class="fa-solid fa-star"></i>
+        Featured Project
+      </a>
+
+      <a href="#recent-projects">
+        <i class="fa-solid fa-diagram-project"></i>
+        Projects
+      </a>
+
+      <a href="#experience">
+        <i class="fa-solid fa-building"></i>
+        Experience
+      </a>
+
+      <a href="#certifications">
+        <i class="fa-solid fa-certificate"></i>
+        Certifications
+      </a>
+
+      <a href="#education">
+        <i class="fa-solid fa-graduation-cap"></i>
+        Education
+      </a>
+
+      <a href="#contact">
+        <i class="fa-solid fa-envelope"></i>
+        Contact
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="https://github.com/Targemac" target="_blank">
+        <i class="fab fa-github"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/in/charles-targema" target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="container">
+    <header>
+      <div class="hero">
+        <img class="avatar" src="assets/images/passport.jpg" alt="Targema Charles" />
+        <h1>Targema Charles</h1>
+        <p class="tagline">
+          Founder & CEO | Technical Product Leader | Solutions Architect | Full-Stack Engineer
+        </p>
+        <p class="hero-summary">
+          Founder of VESETA Technologies Ltd and technology leader passionate about helping organizations accelerate
+          digital transformation through innovative SaaS platforms, enterprise systems, compliance solutions, and
+          scalable software products.
+        </p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Targemac" target="_blank" rel="noopener noreferrer"><i
+              class="fab fa-github"></i> GitHub</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/charles-targema" target="_blank"
+            rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a class="btn btn-secondary" href="mailto:targemac@gmail.com"><i class="fa-solid fa-envelope"></i> Contact
+            Me</a>
+        </div>
+
+        <div class="quick-stats" aria-label="Professional highlights">
+          <div class="stat"><strong>7+ Years</strong><span>Founder & CEO VESETA Technologies Ltd</span></div>
+          <!-- <div class="stat"><strong>7+ Years</strong><span>Product & engineering experience</span></div> -->
+          <!-- <div class="stat"><strong>10,000+</strong><span>Invoices processed on TED</span></div> -->
+          <div class="stat"><strong>25+</strong><span>Businesses supported</span></div>
+          <div class="stat"><strong>3x</strong><span>Processing speed improvement</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about">
+        <p class="section-kicker">About</p>
+        <h2>Building products where engineering, strategy, and execution meet.</h2>
+        <div class="two-col">
+          <div>
+            <p>
+              I’m a <strong>Founder, Technology Leader, Solutions Architect, and Full-Stack Engineer</strong> with over
+              7 years of
+              experience building scalable software solutions across fintech, compliance, e-invoicing, enterprise
+              workflow automation, identity verification, and digital transformation initiatives.
+            </p>
+            <p>
+              As the <strong>Founder & CEO</strong> of VESETA Technologies Ltd, I lead the design, development, and
+              delivery of
+              technology solutions that help businesses improve efficiency, strengthen compliance, and accelerate
+              growth. My expertise spans software engineering, product strategy, solution architecture, stakeholder
+              management, and business transformation.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Current Focus</h3>
+            <p>
+              My recent work focuses on regulatory technology, e-invoicing compliance, enterprise SaaS products, mobile
+              workforce applications, client onboarding systems, and project delivery frameworks.
+            </p>
+            <div class="pill-wrap">
+              <span class="pill"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</span>
+              <span class="pill"><i class="fa-solid fa-file-invoice"></i> E-Invoicing</span>
+              <span class="pill"><i class="fa-solid fa-diagram-project"></i> SaaS Architecture</span>
+              <span class="pill"><i class="fa-solid fa-people-arrows"></i> Client Onboarding</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="leadership">
+        <p class="section-kicker">Leadership</p>
+
+        <h2>Building businesses through technology and innovation.</h2>
+
+        <div class="grid">
+
+          <div class="card">
+            <h3>Founder & CEO</h3>
+            <p class="meta">
+              VESETA Technologies Ltd | 2026 – Present
+            </p>
+
+            <ul>
+              <li>Lead company strategy, growth initiatives, and service delivery.</li>
+              <li>Drive digital transformation projects for public and private sector organizations.</li>
+              <li>Oversee software engineering, solution architecture, and project execution.</li>
+              <li>Build strategic partnerships and client relationships.</li>
+              <li>Mentor technology professionals and emerging innovators.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Vision</h3>
+
+            <p>
+              My vision is to leverage technology, innovation, and leadership to empower
+              businesses, create opportunities for young professionals, and contribute
+              to sustainable economic development across Africa.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="what-i-do">
+        <p class="section-kicker">What I Do</p>
+        <h2>From product idea to production delivery.</h2>
+        <div class="grid">
+          <div class="card"><i class="fa-solid fa-code icon"></i><strong>Full-Stack Product Development</strong>
+            <p>Designing and building scalable web platforms with clean frontend architecture, robust APIs, and
+              database-driven workflows.</p>
+          </div>
+          <div class="card"><i class="fa-solid fa-mobile-screen icon"></i><strong>Mobile App Development</strong>
+            <p>Building mobile-first applications using React Native, Expo, TypeScript, and Tailwind/NativeWind
+              patterns.</p>
+          </div>
+          <div class="card"><i class="fa-solid fa-lightbulb icon"></i><strong>Technology Leadership & Product
+              Strategy</strong>
+            <p>Leading product strategy, business transformation initiatives, technical roadmaps, and cross-functional
+              delivery teams.</p>
+          </div>
+          <div class="card"><i class="fa-solid fa-network-wired icon"></i><strong>API & System Design</strong>
+            <p>Designing secure APIs, integration workflows, and scalable architectures for enterprise and compliance
+              platforms.</p>
+          </div>
+          <div class="card"><i class="fa-solid fa-users-gear icon"></i><strong>Client Onboarding &
+              Implementation</strong>
+            <p>Managing phased onboarding, training, registration, go-live readiness, and post-launch support for
+              enterprise clients.</p>
+          </div>
+          <div class="card"><i class="fa-solid fa-chart-line icon"></i><strong>Project Governance</strong>
+            <p>Creating tracking systems that improve visibility, ownership, accountability, and delivery discipline
+              across teams.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <p class="section-kicker">Skills</p>
+        <h2>Technical, product, and delivery capabilities.</h2>
+        <div class="grid">
+          <div class="card skill-card"><strong>Frontend & Mobile</strong>
+            <p>React.js, React Native, Expo, TypeScript, JavaScript, Tailwind CSS, NativeWind, HTML5, CSS3, responsive
+              UI/UX, reusable component architecture.</p>
+          </div>
+          <div class="card skill-card"><strong>Backend & APIs</strong>
+            <p>Node.js, Express.js, REST APIs, GraphQL, authentication, authorization, API integrations,
+              service-oriented architecture.</p>
+          </div>
+          <div class="card skill-card"><strong>Database & Data</strong>
+            <p>MySQL, MongoDB, schema design, raw SQL query design, migrations, seed data automation, data validation,
+              reporting structures.</p>
+          </div>
+          <div class="card skill-card"><strong>Executive Leadership & Strategy</strong>
+            <p>Technology strategy, digital transformation, business development, stakeholder management, product
+              leadership, team leadership, solution delivery, and strategic planning.</p>
+          </div>
+          <div class="card skill-card"><strong>DevOps & Delivery</strong>
+            <p>GitHub Actions, CI/CD workflows, FTP deployment, production deployment, environment setup, version
+              control, release documentation.</p>
+          </div>
+          <div class="card skill-card"><strong>Compliance & Business Systems</strong>
+            <p>E-invoicing compliance, NRS/FIRS workflows, VAT and tax process automation, SLA documentation, enterprise
+              workflow automation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-project">
+        <p class="section-kicker">Featured Project</p>
+        <h2>TED E-Invoicing Platform</h2>
+        <div class="card featured-card">
+          <div class="project-header">
+            <div>
+              <h3><a href="https://einvoice.tsentineltech.com" target="_blank" rel="noopener noreferrer">TED E-Invoicing
+                  Platform</a></h3>
+              <p><strong>Regulatory E-Invoicing & Tax Compliance Platform</strong></p>
+            </div>
+            <span class="project-label"><i class="fa-solid fa-shield-halved"></i> Compliance SaaS</span>
+          </div>
+
+          <p>
+            A full-scale enterprise platform built to enable Nigerian businesses comply with NRS/FIRS e-invoicing
+            requirements. The platform supports invoice generation, validation, secure transmission, activity tracking,
+            client onboarding, and compliance reporting.
+          </p>
+
+          <div class="two-col" style="margin-top:1.1rem;">
+            <div>
+              <h4>Problem</h4>
+              <p>Businesses needed a reliable way to generate standardized invoices, validate invoice data, and transmit
+                compliant records securely to regulatory systems.</p>
+
+              <h4 style="margin-top:1rem;">What I Built / Led</h4>
+              <ul>
+                <li>Full-stack web platform for invoice generation and compliance</li>
+                <li>API-driven architecture for ERP/accounting software integration</li>
+                <li>Invoice validation workflow and IRN generation support</li>
+                <li>Batch upload processing through Excel/CSV files</li>
+                <li>Dashboard for tracking invoice status and client activity</li>
+                <li>Wallet/token-based billing structure</li>
+                <li>Client onboarding, training, test phase, and production readiness support</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h4>Impact Metrics</h4>
+              <ul>
+                <li>Processed 10,000+ invoices</li>
+                <li>Supported 100+ businesses</li>
+                <li>Reduced manual reporting by 60%</li>
+                <li>Improved processing speed by 3x</li>
+                <li>Supported enterprise e-invoicing onboarding and compliance delivery</li>
+              </ul>
+              <p style="margin-top:1rem;"><strong>Tech Stack:</strong> React.js, Node.js, Express.js, MySQL, REST APIs,
+                Tailwind CSS, GitHub Actions, CI/CD.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recent-projects">
+        <p class="section-kicker">Recent Projects</p>
+        <h2>New workstreams and expanded capabilities.</h2>
+        <div class="grid">
+          <div class="card project">
+            <h3>Field Service Management Mobile App</h3>
+            <p>A production-grade mobile application concept for field teams, client visits, operational tasks, service
+              execution, and mobile-first workflow management.</p>
+            <ul>
+              <li>React Native, Expo, TypeScript, and NativeWind frontend architecture</li>
+              <li>Reusable mobile components including cards, inputs, timelines, action buttons, and page containers
+              </li>
+              <li>Operational screens, dashboard flows, client records, visits, tasks, search, and activity tracking
+              </li>
+              <li>Planned capabilities include authentication, offline storage, push notifications, camera/GPS, QR
+                scanning, and background sync</li>
+            </ul>
+          </div>
+
+          <div class="card project">
+            <h3>TED Client Onboarding & Activity Tracking System</h3>
+            <p>A structured project governance framework for tracking client details, implementation phases, activities,
+              account managers, current status, and next actions.</p>
+            <ul>
+              <li>Client onboarding pipeline design</li>
+              <li>Phase-based implementation tracking</li>
+              <li>Activity logging and ownership visibility</li>
+              <li>Designed to improve coordination, accountability, and follow-up discipline</li>
+            </ul>
+          </div>
+
+          <div class="card project">
+            <h3>EMBOZI</h3>
+            <p>A product planning and functional specification workstream involving requirements interpretation,
+              workflow analysis, and implementation thinking.</p>
+            <ul>
+              <li>Functional specification review</li>
+              <li>Business requirement interpretation</li>
+              <li>Feature planning and system behavior mapping</li>
+              <li>Product architecture and workflow design support</li>
+            </ul>
+          </div>
+
+          <div class="card project">
+            <h3>Tsentinel ERP / Multi-Tenant SaaS Platform</h3>
+            <p>An enterprise SaaS initiative focused on workflow automation, multi-party collaboration, role-based
+              access control, and modular product architecture.</p>
+            <ul>
+              <li>Multi-tenant SaaS design</li>
+              <li>Admin user management workflows</li>
+              <li>Role-based access and permissions planning</li>
+              <li>Scalable frontend/backend architecture</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="other-projects">
+        <p class="section-kicker">Other Projects</p>
+        <h2>Additional systems delivered.</h2>
+        <div class="grid">
+          <div class="card project">
+            <h3><a href="https://myidvs.com" target="_blank" rel="noopener noreferrer">myIDVS</a></h3>
+            <p>Identity management and verification system.</p>
+          </div>
+          <div class="card project">
+            <h3>EFLoc App (INEC)</h3>
+            <p>Geospatial polling unit mapping system using ArcGIS.</p>
+          </div>
+          <div class="card project">
+            <h3>CEMS – NOTAP</h3>
+            <p>Client evaluation and automation platform.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <p class="section-kicker">Experience</p>
+        <h2>Leadership, engineering, and product delivery.</h2>
+
+        <div class="timeline">
+
+          <div class="card">
+            <h3>Founder & CEO</h3>
+
+            <p class="meta">
+              VESETA Technologies Ltd | 2026 – Present
+            </p>
+
+            <ul>
+              <li>Founded and lead a technology and business solutions company delivering enterprise software and
+                digital transformation services.</li>
+              <li>Define company strategy, service offerings, and operational processes.</li>
+              <li>Lead software engineering, product delivery, and stakeholder engagement.</li>
+              <li>Drive business development, partnerships, and customer success initiatives.</li>
+              <li>Oversee end-to-end project execution from requirements gathering through deployment and support.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Lead Products & Applications Developer</h3>
+            <p class="meta">T-One Technologies Ltd | 2022 – Present</p>
+            <ul>
+              <li>Lead product development, software engineering, and implementation across enterprise SaaS, compliance,
+                and workflow automation platforms.</li>
+              <li>Manage technical delivery for the TED E-Invoicing Platform and support NRS/FIRS e-invoicing
+                implementation activities.</li>
+              <li>Coordinate client onboarding, training, registration, testing, go-live readiness, and post-launch
+                support.</li>
+              <li>Design implementation phases, project tracking workflows, reusable architectures, and API-based
+                systems.</li>
+              <li>Collaborate with internal teams and external stakeholders to translate business requirements into
+                production-ready solutions.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Web Development Instructor</h3>
+            <p class="meta">Torbita | 2021 – 2022</p>
+            <ul>
+              <li>Trained and mentored learners in modern web development concepts.</li>
+              <li>Taught practical frontend and backend development skills through real-world project work.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <p class="section-kicker">Certifications</p>
+        <h2>Professional development.</h2>
+        <div class="grid">
+          <div class="card">Agile Management – 2025</div>
+          <div class="card">Business Process Management – 2025</div>
+          <div class="card">IT Business Analysis – 2025</div>
+          <div class="card">Product Management – 2025</div>
+          <div class="card">Data Protection Officer – 2024</div>
+          <div class="card">Project Management – 2021</div>
+          <div class="card">CCNA – 2021</div>
+        </div>
+      </section>
+
+      <section id="education">
+        <p class="section-kicker">Education</p>
+        <h2>Academic background.</h2>
+        <div class="card">
+          <p><strong>B.Eng. Electrical Electronics Engineering</strong> – ABUAD</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <p class="section-kicker">Contact</p>
+        <h2>Let’s build something practical and scalable.</h2>
+        <div class="contact-card">
+          <div class="card"><i class="fa-solid fa-envelope icon"></i><strong>Email</strong>
+            <p><a href="mailto:targemac@gmail.com">targemac@gmail.com</a></p>
+          </div>
+          <div class="card"><i class="fa-solid fa-location-dot icon"></i><strong>Location</strong>
+            <p>Abuja, Nigeria</p>
+          </div>
+          <div class="card"><i class="fab fa-github icon"></i><strong>GitHub</strong>
+            <p><a href="https://github.com/Targemac" target="_blank" rel="noopener noreferrer">github.com/Targemac</a>
+            </p>
+          </div>
+          <div class="card"><i class="fab fa-linkedin icon"></i><strong>LinkedIn</strong>
+            <p><a href="https://www.linkedin.com/in/charles-targema" target="_blank"
+                rel="noopener noreferrer">linkedin.com/in/charles-targema</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © <span id="year"></span> Targema Charles. Founder & CEO, VESETA Technologies Ltd • Technical Product Leader •
+      Solutions Architect • Full-Stack Engineer
+    </footer>
+  </div>
+
+
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".sidebar-nav a");
+
+    window.addEventListener("scroll", () => {
+
+      let current = "";
+
+      sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 200;
+        const sectionHeight = section.clientHeight;
+
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (
+          link.getAttribute("href") === "#" + current
+        ) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
